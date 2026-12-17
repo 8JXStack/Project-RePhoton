@@ -42,6 +42,13 @@ telemetry, sponsored tiles). RePhoton does not need it.
   between tabs and toolbar. For the plain grey Photon Light strip instead, set `--pc-strip` to
   `#d7d7db` in `customChrome.css` (and `--pc-strip-text` to `rgb(21,20,26)`). Photon's thin line between tabs and toolbar is off by default; set `--pc-tab-line` to `#9e9fa1` to bring it back.
 
+## Themes from addons.mozilla.org (experimental)
+
+Install a theme from Add-ons > Themes and RePhoton keeps its square tabs, flat bars and Photon icons, but
+uses the theme's colors. Choose Default, Light or Dark to go back to RePhoton's own palettes. Themes with
+background pictures show only their colors.
+
+
 ## What changed from upstream
 
 Upstream's files are unchanged except as listed. New files: `chrome/customChrome.css` and
@@ -63,6 +70,8 @@ Sizes and colors you may want to change are marked `TWEAK` or live in the palett
 
 - Tested on Firefox 163.0, Windows 11. Light mode being the most tested since this fork is the mean reason it exists.
 - Nova changes its markup often; expect selectors to break in later versions.
+- The unified search button (engine icon plus arrow, left of the address bar) is turned off by `user.js`
+  (`browser.urlbar.scotchBonnet.enableOverride`). If you skip `user.js` it may show cut off on fresh installs.
 - Because the logo files are removed, the theme's `uc.logo.quantum*` options do nothing, and the
   logo on `about:debugging` is blank.
 - Some parts of Firefox keep Nova styling (Settings page details, some panels).
