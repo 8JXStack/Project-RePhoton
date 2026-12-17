@@ -9,19 +9,15 @@ see "Custom logo" below.
 
 ## Screenshots
 
-## New Tab Look
-![RePhoton New Tab](screenshots/main.png)
+![New Tab](screenshots/main.png)
 
-### Tabs
-![RePhoton Dark Mode](screenshots/DarkMode.png)
+![Dark Mode](screenshots/DarkMode.png)
 
-### Tabs and Toolbar
-[RePhoton Dark Mode](screenshots/DarkMode.png)
-[RePhoton Light Mode](screenshots/LightMode.png)
+![Light Mode](screenshots/LightMode.png)
 
-### Menus
-![RePhoton Settings](screenshots/settings.png)
-![RePhoton about:config](screenshots/aboutconfig.png)
+![Settings](screenshots/settings.png)
+
+![About Config](screenshots/aboutconfig.png)
 
 ## Install
 
@@ -80,4 +76,4 @@ Firefox's logo is Mozilla's trademark, so check their rules before redistributin
 ## Community
 - Join the official discord if you need anything or found a bug.
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20Server-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/https://discord.gg/Uu3GEUap)
+[![Discord](https://img.shields.io/badge/Discord-Join%20RePhoton-5865F2?style=for-the-badge&logo=discord)](https://discord.com/invite/Uu3GEUap)
