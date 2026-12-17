@@ -60,3 +60,6 @@ Firefox's logo is Mozilla's trademark, so check their rules before redistributin
 - [zapSNH](https://github.com/zapSNH/zapsCoolPhotonTheme), author of the theme. Upstream credits:
   black7375's Lepton, YukisCoffee's Phroton and r/FirefoxCSS. Photon icons come from Firefox 87.
 - Licensed under the **GNU GPL v3**, same as upstream. See `LICENSE`.
+
+## Community
+- Join the official [Discord](YOUR_INVITE_LINK) if you need anything or found a bug.
