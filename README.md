@@ -61,7 +61,7 @@ Sizes and colors you may want to change are marked `TWEAK` or live in the palett
 
 ## Known issues
 
-- Tested on Firefox 163.0, Windows 11, mostly dark theme. Light mode is less tested.
+- Tested on Firefox 163.0, Windows 11. Light mode being the most tested since this fork is the mean reason it exists.
 - Nova changes its markup often; expect selectors to break in later versions.
 - Because the logo files are removed, the theme's `uc.logo.quantum*` options do nothing, and the
   logo on `about:debugging` is blank.
