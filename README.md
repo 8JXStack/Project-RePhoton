@@ -3,7 +3,7 @@
 A **Photon** look for Firefox 163 and its **Nova** redesign, in dark and light.
 
 RePhoton is [zap's Cool Photon Theme](https://github.com/zapSNH/zapsCoolPhotonTheme) (v150) plus a
-compatibility layer that fixes what Nova broke. Not affiliated with or endorsed by Mozilla.
+compatibility layer that fixes what Nova broke. The project mostly fixes light mode, since in zap's broke. Not affiliated with or endorsed by Mozilla.
 Firefox is a trademark of the Mozilla Foundation. This package contains no Firefox logos;
 see "Custom logo" below.
 
