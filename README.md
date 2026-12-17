@@ -9,15 +9,21 @@ see "Custom logo" below.
 
 ## Screenshots
 
-![New Tab](screenshots/main.png)
+### Main Browser
+![RePhoton Main](screenshots/main.png)
 
-![Dark Mode](screenshots/DarkMode.png)
+### Dark Mode
+![RePhoton Dark Mode](screenshots/DarkMode.png)
 
-![Light Mode](screenshots/LightMode.png)
+### Light Mode
+![RePhoton Light Mode](screenshots/LightMode.png)
 
-![Settings](screenshots/settings.png)
+### Settings
+![RePhoton Settings](screenshots/settings.png)
 
-![About Config](screenshots/aboutconfig.png)
+### about:config
+
+![RePhoton about:config](screenshots/aboutconfig.png)
 
 ## Install
 
@@ -55,7 +61,7 @@ Sizes and colors you may want to change are marked `TWEAK` or live in the palett
 
 ## Known issues
 
-- Tested on Firefox 162.0, Windows 11, mostly dark theme. Light mode is less tested.
+- Tested on Firefox 163.0, Windows 11, mostly dark theme. Light mode is less tested.
 - Nova changes its markup often; expect selectors to break in later versions.
 - Because the logo files are removed, the theme's `uc.logo.quantum*` options do nothing, and the
   logo on `about:debugging` is blank.
@@ -76,4 +82,4 @@ Firefox's logo is Mozilla's trademark, so check their rules before redistributin
 ## Community
 - Join the official discord if you need anything or found a bug.
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20RePhoton-5865F2?style=for-the-badge&logo=discord)](https://discord.com/invite/Uu3GEUap)
+[![Discord](https://img.shields.io/badge/Discord-Join%20RePhoton-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/Uu3GEUap)
