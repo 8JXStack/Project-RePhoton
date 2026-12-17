@@ -1,6 +1,6 @@
 # RePhoton
 
-A **Photon** look for Firefox 162 and its **Nova** redesign, in dark and light.
+A **Photon** look for Firefox 163 and its **Nova** redesign, in dark and light.
 
 RePhoton is [zap's Cool Photon Theme](https://github.com/zapSNH/zapsCoolPhotonTheme) (v150) plus a
 compatibility layer that fixes what Nova broke. Not affiliated with or endorsed by Mozilla.
