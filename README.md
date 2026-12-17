@@ -62,4 +62,6 @@ Firefox's logo is Mozilla's trademark, so check their rules before redistributin
 - Licensed under the **GNU GPL v3**, same as upstream. See `LICENSE`.
 
 ## Community
-- Join the official [![Discord](https://img.shields.io/badge/Discord-Join%20Server-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/https://discord.gg/Uu3GEUap) if you need anything or found a bug.
+- Join the official discord if you need anything or found a bug.
+
+[![Discord](https://img.shields.io/badge/Discord-Join%20Server-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/https://discord.gg/Uu3GEUap)
