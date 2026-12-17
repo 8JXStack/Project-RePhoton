@@ -7,6 +7,22 @@ compatibility layer that fixes what Nova broke. Not affiliated with or endorsed 
 Firefox is a trademark of the Mozilla Foundation. This package contains no Firefox logos;
 see "Custom logo" below.
 
+## Screenshots
+
+## New Tab Look
+![RePhoton New Tab](screenshots/main.png)
+
+### Tabs
+![RePhoton Dark Mode](screenshots/DarkMode.png)
+
+### Tabs and Toolbar
+[RePhoton Dark Mode](screenshots/DarkMode.png)
+[RePhoton Light Mode](screenshots/LightMode.png)
+
+### Menus
+![RePhoton Settings](screenshots/settings.png)
+![RePhoton about:config](screenshots/aboutconfig.png)
+
 ## Install
 
 1. Open `about:support` and click **Open Folder** next to *Profile Folder*.
