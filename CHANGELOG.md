@@ -1,5 +1,20 @@
 # Changelog
 
+## v0.4
+- Custom themes from addons.mozilla.org now work: the theme's colors and picture show through, selected tab keeps the theme's own color, blue tab line only if the theme asks for one. (experimental)
+- theme.css: zap's light/dark rules no longer override third-party themes ([lwtheme=""] -> [lwtheme]).
+- Popups: Photon-style buttons along the bottom edge, no more double-layer look.
+- Round back button while it can be clicked, like Firefox 64.
+- Reload/stop animation ported to the current toolbar structure.
+- Downloads: removed the old start/finish animation that showed split in half.
+- Tab sound icon no longer sits over long titles; main menu text alignment; search button off by default.
+
+## v0.3
+
+- Fixed the 3 bar menu's icons not changing colour when changing from light mode to dark mode.
+- Fixed the classic firefox 64 reload animation, since firefox broke it.
+- Released a new of the experimental custom theme support for RePhoton, however, it's still not stable and the image still doesn't appear like in 64.
+
 ## v0.2
 - Settings: the back arrow in sub-page headings no longer tiles (same fix for similar menu buttons).
 - Search button: `user.js` now turns off the unified search button, which showed cut off on fresh installs.
