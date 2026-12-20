@@ -1,0 +1,659 @@
+/* RePhoton: Nova port of zap's Cool Photon Theme. GPL-3.0, see ../LICENSE. */
+/* =====================================================================
+   customChrome.css: RePhoton's Nova compatibility layer for zap's Photon theme.
+   Loaded last by the theme, so it wins over it. Dark and light supported.
+   Sections: palette, variables, tabs, toolbars, URL bar, dropdown, menus.
+   Things you may want to tweak are marked "TWEAK".
+   ===================================================================== */
+
+/* ---------- Palette (dark by default, light override below) ---------- */
+:root {
+    --pc-strip: #0c0c0d;                    /* tab strip */
+    --pc-toolbar: #38383d;                  /* toolbar and selected tab */
+    --pc-field: #474749;                    /* URL bar */
+    --pc-field-hover: #545457;
+    --pc-panel: #38383d;                    /* menus and dropdowns */
+    --pc-border: rgba(255,255,255,.25);
+    --pc-sep: rgba(255,255,255,.15);
+    --pc-hover: rgba(255,255,255,.08);
+    --pc-hover-strong: rgba(255,255,255,.1);
+    --pc-bar-border: rgba(0,0,0,.4);
+    --pc-shadow: rgba(0,0,0,.4);
+    --pc-btn: #4a4a4f;
+    --pc-btn-hover: #5b5b60;
+    --pc-accent: #0a84ff;
+    --pc-accent-hover: #0060df;
+    --pc-tab-selected: var(--pc-toolbar);   /* selected tab color */
+    --pc-tab-accent: var(--pc-accent);      /* line on top of the selected tab */
+    --pc-on-accent: #fff;
+    --pc-strip-text: rgb(251,251,254);      /* unselected tab text, window buttons */
+    --pc-tab-text-selected: rgb(251,251,254);
+    --pc-tab-line: transparent;             /* thin line between tabs and toolbar */
+    --pc-fav-filter: none;                  /* white site icons on the selected tab */
+}
+/* Light theme. Detected two ways, because which one matches depends on how
+   the light theme was chosen: the media query, and the same style-attribute
+   test zap's theme uses. Keep both blocks identical. */
+@media (prefers-color-scheme: light) {
+    :root {
+        --pc-strip: #202340;
+        --pc-toolbar: #f9f9fa;
+        --pc-field: #ffffff;
+        --pc-field-hover: #ffffff;
+        --pc-panel: #ffffff;
+        --pc-border: #cccccc;
+        --pc-sep: rgba(12,12,13,.15);
+        --pc-hover: rgba(12,12,13,.08);
+        --pc-hover-strong: rgba(12,12,13,.1);
+        --pc-bar-border: #d7d7db;
+        --pc-shadow: rgba(12,12,13,.2);
+        --pc-btn: #e9e9ed;
+        --pc-btn-hover: #d7d7db;
+        --pc-strip-text: rgb(251,251,254);
+        --pc-tab-text-selected: rgb(21,20,26);
+        --pc-tab-line: transparent;   /* TWEAK: #9e9fa1 for Photon's thin line */
+        --pc-fav-filter: brightness(0);
+    }
+}
+:root:is([lwthemetextcolor="dark"], [style*="--lwt-accent-color: rgb(240, 240, 244); --lwt-text-color: rgba(21, 20, 26);"], [style*="--toolbar-bgcolor: rgb(249, 249, 251); --toolbar-color: rgb(21, 20, 26); --toolbar-field-color: rgb(21, 20, 26);"]) {
+    --pc-strip: #202340;
+    --pc-toolbar: #f9f9fa;
+    --pc-field: #ffffff;
+    --pc-field-hover: #ffffff;
+    --pc-panel: #ffffff;
+    --pc-border: #cccccc;
+    --pc-sep: rgba(12,12,13,.15);
+    --pc-hover: rgba(12,12,13,.08);
+    --pc-hover-strong: rgba(12,12,13,.1);
+    --pc-bar-border: #d7d7db;
+    --pc-shadow: rgba(12,12,13,.2);
+    --pc-btn: #e9e9ed;
+    --pc-btn-hover: #d7d7db;
+    --pc-strip-text: rgb(251,251,254);
+    --pc-tab-text-selected: rgb(21,20,26);
+    --pc-tab-line: transparent;   /* TWEAK: #9e9fa1 for Photon's thin line */
+    --pc-fav-filter: brightness(0);
+}
+
+/* ---------- Custom themes (installed from addons.mozilla.org) ----------
+   When a third-party theme is active, keep RePhoton's shapes (square tabs, flat
+   bars, Photon icons) but take everything else from the theme, like Photon did:
+   the theme's frame color or picture shows through the tab strip, the selected
+   tab keeps the theme's own tab color (it does not have to match the toolbar),
+   and the blue line only appears if the theme asks for one. Choose Default,
+   Light or Dark in Add-ons > Themes to go back to RePhoton's own palettes. */
+:root[lwtheme] {
+    --pc-strip: transparent;
+    --pc-toolbar: var(--toolbar-bgcolor, #f9f9fa);
+    --pc-tab-selected: var(--tab-selected-bgcolor, var(--toolbar-bgcolor, #f9f9fa));
+    --pc-tab-accent: var(--lwt-tab-line-color, transparent);
+    --pc-field: var(--toolbar-field-background-color, #ffffff);
+    --pc-field-hover: var(--toolbar-field-background-color, #ffffff);
+    --pc-panel: var(--arrowpanel-background, var(--toolbar-bgcolor, #ffffff));
+    --pc-border: var(--toolbar-field-border-color, color-mix(in srgb, currentColor 30%, transparent));
+    --pc-sep: color-mix(in srgb, currentColor 15%, transparent);
+    --pc-hover: color-mix(in srgb, currentColor 10%, transparent);
+    --pc-hover-strong: color-mix(in srgb, currentColor 12%, transparent);
+    --pc-bar-border: var(--chrome-content-separator-color, color-mix(in srgb, currentColor 20%, transparent));
+    --pc-shadow: rgba(0,0,0,.25);
+    --pc-btn: color-mix(in srgb, currentColor 12%, transparent);
+    --pc-btn-hover: color-mix(in srgb, currentColor 20%, transparent);
+    --pc-accent: var(--lwt-tab-line-color, #0a84ff);
+    --pc-on-accent: #fff;
+    --pc-strip-text: var(--lwt-text-color, rgb(251,251,254));
+    --pc-tab-text-selected: var(--tab-selected-textcolor, var(--toolbar-color, rgb(21,20,26)));
+    --pc-tab-line: transparent;
+    --pc-fav-filter: none;
+}
+
+/* Keep the listed monochrome favicons visible on light theme tabs. */
+:root[lwtheme][lwthemetextcolor="dark"] { --pc-fav-filter: brightness(0); }
+
+/* ---------- Variables ---------- */
+:root {
+    --border-radius-xsmall: 0px !important;
+    --border-radius-large: 0px !important;
+    --border-radius-xlarge: 0px !important;
+    --tab-border-radius: 0px !important;
+    --toolbarbutton-border-radius: 2px !important;
+
+    --tab-min-height: 28px !important;          /* TWEAK: 28 compact ... 33 roomy */
+    --urlbar-min-height: 28px !important;       /* TWEAK */
+    --tab-block-margin: 0px !important;
+    --toolbarbutton-inner-padding: 4px !important;
+    --toolbarbutton-outer-padding: 1px !important;
+
+    --focus-outline-color: var(--pc-accent) !important;
+    --color-accent-primary: var(--pc-accent) !important;
+    --toolbar-field-focus-border-color: var(--pc-accent) !important;
+}
+/* The theme sets its own greys on these; make them agree with ours */
+:root:root:root:root:not([lwtheme]) {
+    --toolbar-bgcolor: var(--pc-toolbar) !important;
+    --tab-selected-bgcolor: var(--pc-toolbar) !important;
+}
+
+/* ---------- Tabs ---------- */
+/* Strip color, with Photon's thin line along its bottom edge. The line is part of
+   the strip's own background, so the opaque selected tab covers it and the line
+   breaks under that tab, like in Photon. */
+#TabsToolbar {
+    background-color: var(--pc-strip) !important;
+    background-image: linear-gradient(to top, var(--pc-tab-line) 0, var(--pc-tab-line) 1px, transparent 1px) !important;
+}
+
+.tabbrowser-tab { padding: 0 !important; }
+
+.tab-background,
+.tab-stack,
+.tab-content { border-radius: 0 !important; }
+
+.tab-background {
+    margin: 0 !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+.tab-content { padding-block: 0 !important; }
+
+/* Selected tab: accent line on top, same color as the toolbar.
+   The theme uses an ID-strength selector, so this one is stronger on purpose. */
+.tabbrowser-tab[selected] .tab-background { border-top: 2px solid var(--pc-tab-accent) !important; }
+:root:root #TabsToolbar .tabbrowser-tab[selected] > .tab-stack > .tab-background {
+    background: var(--pc-tab-selected) !important;
+}
+
+.tabbrowser-tab:not([selected]) .tab-background { background: transparent !important; }
+.tabbrowser-tab:not([selected]) .tab-stack {
+    border-inline-start: 1px solid var(--pc-sep);
+}
+.tabbrowser-tab:not([selected]):hover .tab-background {
+    background: var(--pc-hover) !important;
+}
+
+/* Tab close button: Firefox's own X (the theme swaps in a thinner one) */
+.tab-close-button {
+    list-style-image: url("chrome://global/skin/icons/close.svg") !important;
+}
+
+/* Text and icon colors on the strip. Light mode has a navy strip (Photon's
+   default look), so unselected tabs and window buttons need light text. */
+#TabsToolbar,
+#titlebar {
+    color: var(--pc-strip-text) !important;
+    --toolbarbutton-icon-fill: var(--pc-strip-text) !important;
+}
+.tabbrowser-tab .tab-label { color: var(--pc-strip-text) !important; }
+.tabbrowser-tab[selected] .tab-label { color: var(--pc-tab-text-selected) !important; }
+.tabbrowser-tab[selected] { --toolbarbutton-icon-fill: var(--pc-tab-text-selected) !important; }
+
+/* Photon's selected tab also has a thin line on each side */
+.tabbrowser-tab[selected] {
+    box-shadow: -1px 0 0 var(--pc-tab-line), 1px 0 0 var(--pc-tab-line) !important;
+}
+
+/* Sound icon: zap's theme pulls it 16px back over the end of the title (and
+   reserves room for it in the file RePhoton turns off), so with a long title the
+   icon sat on top of the text. Give it its own space instead. */
+.tabbrowser-tab .tab-audio-button {
+    margin-inline: 2px 0 !important;
+    flex: none !important;
+}
+
+/* Optional custom logo on New Tab tabs. Put your own PNG next to this file,
+   name it logo.png, and remove the comment markers:
+.tab-icon-image[src="chrome://branding/content/icon32.png"] {
+    content: url("logo.png") !important;
+    width: 16px !important;
+    height: 16px !important;
+}
+*/
+
+/* ---------- Toolbars ---------- */
+#nav-bar {
+    background: var(--pc-toolbar) !important;
+    box-shadow: none !important;
+    border-bottom: 1px solid var(--pc-bar-border) !important;
+    padding-block: 0 !important;
+}
+#PersonalToolbar {
+    background: var(--pc-toolbar) !important;
+    border-bottom: 1px solid var(--pc-bar-border) !important;
+    box-shadow: none !important;
+}
+#PersonalToolbar toolbarbutton.bookmark-item { border-radius: 0 !important; }
+#PersonalToolbar toolbarbutton.bookmark-item:hover { background: var(--pc-hover-strong) !important; }
+
+/* zap's theme draws its own line between the tabs and the toolbar, from inside
+   its light/dark blocks, so its selector is stronger than a plain #nav-bar rule.
+   These are stronger still. The line color comes from --pc-tab-line. */
+:root:root:root #nav-bar {
+    box-shadow: 0 -1px 0 var(--pc-tab-line) !important;
+}
+:root:root:root .tabbrowser-tab[selected],
+:root:root:root #TabsToolbar #firefox-view-button[aria-pressed="true"] .toolbarbutton-icon {
+    box-shadow: -1px 0 0 var(--pc-tab-line), 1px 0 0 var(--pc-tab-line) !important;
+}
+
+/* No Nova gradient, so tab and toolbar are the same flat color */
+#nav-bar,
+#PersonalToolbar,
+.tabbrowser-tab > .tab-stack > .tab-background {
+    background-image: none !important;
+}
+
+/* Buttons hidden on purpose (delete a line to bring that button back) */
+#firefox-view-button { display: none !important; }
+#alltabs-button { display: none !important; }
+
+/* ---------- URL bar ---------- */
+#urlbar,
+#urlbar-container {
+    --urlbar-box-bgcolor: var(--pc-field) !important;
+    --urlbar-box-hover-bgcolor: var(--pc-field-hover) !important;
+    --urlbar-box-focus-bgcolor: var(--pc-field) !important;
+    --urlbar-min-height: 28px !important;       /* keep equal to the value above */
+    --toolbarbutton-border-radius: 0px !important;
+}
+#urlbar { margin-block: 1px !important; }
+
+#urlbar,
+#urlbar *,
+#searchbar { border-radius: 0 !important; }
+
+#urlbar,
+#urlbar-background { box-shadow: none !important; }
+
+#urlbar-background,
+#urlbar .urlbar-background {
+    background: var(--pc-field) !important;
+    border: 1px solid var(--pc-border) !important;
+}
+#urlbar[focused] > #urlbar-background,
+#urlbar[focused]:not([suppress-focus-border]) > #urlbar-background {
+    outline: 1px solid var(--pc-accent) !important;
+    outline-offset: -1px !important;
+    border-color: var(--pc-accent) !important;
+}
+
+/* Search button on the left, sized like zap's theme does it (his rule lived in
+   the file RePhoton turns off, which is why fresh installs showed it cut off) */
+toolbarbutton#urlbar-searchmode-switcher {
+    height: calc(var(--urlbar-height, 28px) - 2px) !important;
+    align-self: center !important;
+    min-height: 0 !important;
+    margin-block: 0 !important;
+    padding: var(--urlbar-searchmodeswitcher-inline-padding, 0 6px) !important;
+}
+toolbarbutton#urlbar-searchmode-switcher:hover {
+    background-color: var(--urlbar-box-hover-bgcolor) !important;
+}
+#urlbar-searchmode-switcher > * {
+    margin-block: 0 !important;
+    translate: none !important;
+}
+#searchmode-switcher-icon {
+    list-style-image: url("./resources/icons/find-in-page.svg") !important;
+    -moz-context-properties: fill, fill-opacity !important;
+    fill: currentColor !important;
+    width: 16px !important;
+    height: 16px !important;
+}
+
+/* ---------- URL bar dropdown ---------- */
+.urlbarView,
+.urlbarView * { border-radius: 0 !important; }
+
+.urlbarView,
+.urlbarView-body-outer,
+.urlbarView-body-inner,
+.urlbarView-results {
+    background: var(--pc-panel) !important;
+    padding: 0 !important;
+    margin-inline: 0 !important;
+    border: none !important;
+}
+.urlbarView {
+    border: 1px solid var(--pc-border) !important;
+    border-top: none !important;
+    box-shadow: 0 3px 6px var(--pc-shadow) !important;
+    margin-top: 0 !important;
+}
+#urlbar .search-one-offs,
+#urlbar .search-panel-one-offs-container {
+    background: var(--pc-panel) !important;
+    border: none !important;
+}
+.urlbarView-row { padding-inline: 0 !important; }
+.urlbarView-row-inner { padding: 3px 10px !important; }
+.urlbarView-row[selected] > .urlbarView-row-inner {
+    background: Highlight !important;
+    color: HighlightText !important;
+}
+.urlbarView-row:not([selected]):hover > .urlbarView-row-inner {
+    background: var(--pc-hover) !important;
+}
+
+/* ---------- Menus and panels: one flat panel, no boxed rows ---------- */
+#appMenu-popup,
+#appMenu-mainView,
+#appMenu-popup .panel-subview-body,
+#unified-extensions-panel,
+#unified-extensions-view,
+#unified-extensions-view .panel-subview-body {
+    background: var(--pc-panel) !important;
+}
+#appMenu-popup .subviewbutton,
+#unified-extensions-view .unified-extensions-item,
+#unified-extensions-view .unified-extensions-item-action-button,
+#unified-extensions-view .unified-extensions-item-menu-button,
+#unified-extensions-manage-extensions {
+    background: transparent !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+}
+#appMenu-popup .subviewbutton:hover,
+#unified-extensions-view .unified-extensions-item:hover,
+#unified-extensions-view .unified-extensions-item-action-button:hover,
+#unified-extensions-view .unified-extensions-item-menu-button:hover,
+#unified-extensions-manage-extensions:hover {
+    background: var(--pc-hover-strong) !important;
+}
+
+/* Main menu rows without an icon (Tab groups, Create a New Profile)
+   line up with the text of rows that have one */
+#appMenu-mainView .panel-subview-body > .subviewbutton:not(.subviewbutton-iconic) > .toolbarbutton-text {
+    margin-inline-start: 24px !important;
+}
+
+/* ---------- Main menu text alignment ----------
+   Every row's text carries a 24px start margin (room for an icon). Rows with an
+   icon ALSO have the icon in front of the text, so their text sat 24px too far
+   right of rows without one ("Create a New Profile", "Tab groups"). Remove the
+   extra margin on the rows that have an icon (ids from the theme's icon list;
+   ids Firefox doesn't have are simply ignored). */
+:is(#appMenu-new-tab-button2, #appMenu-new-window-button2, #appMenu-new-private-window-button2,
+    #appMenu-history-button, #appMenu-bookmarks-button, #appMenu-downloads-button,
+    #appMenu-passwords-button, #appMenu-extensions-themes-button, #appMenu-print-button2,
+    #appMenu-save-file-button2, #appMenu-translate-button, #appMenu-find-button2,
+    #appMenu-settings-button, #appMenu-report-broken-site-button, #appMenu-more-button2,
+    #appMenu-help-button2, #appMenu-quit-button2) > .toolbarbutton-text,
+#appMenu-zoom-controls > :is(label, .toolbarbutton-text) {
+    margin-inline-start: 0 !important;
+}
+
+/* The theme only gives the Find row its 8px gap (where the zoom separator line is
+   drawn) when a pref is off; current Firefox turns it on, the gap went missing and
+   the line cut through the bottom of the Find in Page icon. Put the gap back. */
+#appMenu-translate-button { margin-bottom: 0 !important; }
+#appMenu-find-button2 { margin-bottom: 8px !important; }
+
+/* ---------- Reload <-> Stop animation (Firefox 64 sprites) ----------
+   Sprite = 468x20, 26 frames of 18x20. Plays when loading starts (stop button
+   becomes enabled) and when it ends (stop button disabled again). */
+#reload-button > .toolbarbutton-icon,
+#stop-button > .toolbarbutton-icon {
+    box-sizing: content-box !important;
+    width: 18px !important;
+    height: 20px !important;
+    padding-inline: calc((16px + 2 * var(--toolbarbutton-inner-padding) - 18px) / 2) !important;
+    padding-block: calc((16px + 2 * var(--toolbarbutton-inner-padding) - 20px) / 2) !important;
+    background-repeat: no-repeat !important;
+    background-size: 468px 20px !important;
+    background-origin: content-box !important;
+    background-clip: content-box !important;
+    background-position: -450px 0;   /* resting frame. NO !important, or it blocks the animation */
+    -moz-context-properties: fill, fill-opacity !important;
+    fill: var(--toolbarbutton-icon-fill, currentColor) !important;
+    fill-opacity: var(--toolbarbutton-icon-fill-opacity, 1) !important;
+    animation-duration: 417ms !important;
+    animation-timing-function: steps(25) !important;
+    animation-fill-mode: forwards !important;
+    animation-iteration-count: 1 !important;
+}
+/* Turn off the STATIC icon the theme draws on these two buttons (icons.css sets
+   list-style-image on them). It was being drawn underneath the sprite, so the
+   animation looked merged with it, then "settled" when the sprite ended on the
+   same picture, and every icon looked doubled and too bold.
+   (There is no .toolbarbutton-icon-image element in current Firefox, so the old
+   rule that tried to hide it did nothing.) */
+:root:root #reload-button,
+:root:root #stop-button {
+    list-style-image: none !important;
+}
+#reload-button > .toolbarbutton-icon {
+    background-image: url("./resources/icons/reload-to-stop.svg") !important;
+}
+#stop-button > .toolbarbutton-icon {
+    background-image: url("./resources/icons/stop-to-reload.svg") !important;
+}
+/* loading started: stop button is enabled */
+#stop-button:not([disabled]) > .toolbarbutton-icon {
+    animation-name: pc-sprite-play !important;
+}
+/* loading finished: stop button is disabled again */
+#stop-reload-button:has(> #stop-button[disabled]) > #reload-button > .toolbarbutton-icon {
+    animation-name: pc-sprite-play !important;
+}
+@keyframes pc-sprite-play {
+    from { background-position: 0 0; }
+    to   { background-position: -450px 0; }
+}
+
+/* ---------- Popup (doorhanger) buttons: Photon's full-width footer ----------
+   Firefox 64: flat, square buttons edge to edge along the bottom of the popup
+   (one button = full width, two = half each). The theme already colors the buttons
+   (blue main button, grey others); an earlier version of this block added padding
+   and a background on the outer element too, which showed up as a second,
+   brighter layer around each button. Layout only now.
+   TWEAK: --pc-popup-pad is the popup's own padding; change it if the buttons stop
+   short of the edges or poke past them. */
+:root {
+    --pc-popup-pad: 24px;
+    --pc-popup-bottom-extra: 12px;   /* TWEAK: raise if a stripe shows under the buttons, lower if they get clipped */
+}
+
+.popup-notification-button-container {
+    gap: 0 !important;
+    padding: 0 !important;
+    margin: 8px calc(-1 * var(--pc-popup-pad)) calc(-1 * (var(--pc-popup-pad) + var(--pc-popup-bottom-extra))) !important;
+    justify-content: stretch !important;
+}
+.popup-notification-primary-button,
+.popup-notification-secondary-button,
+.popup-notification-dropmarker {
+    flex: 1 1 0 !important;
+    width: auto !important;
+    min-width: 0 !important;
+    min-height: 40px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+.popup-notification-dropmarker { flex: 0 0 auto !important; min-width: 38px !important; }
+
+/* Keyboard focus: thin ring inside the button so it is not clipped at the edges */
+.popup-notification-primary-button:focus-visible,
+.popup-notification-secondary-button:focus-visible,
+.popup-notification-dropmarker:focus-visible {
+    outline: 2px solid #0a84ff !important;
+    outline-offset: -3px !important;
+}
+
+/* ---------- Photon's round back button ----------
+   zap's theme only draws the circle in normal toolbar density and turns it into a
+   small rounded square in compact density, which is what this setup uses.
+   Same look as his circle (same colors), in every density. */
+:root:root:root:root #back-button {
+    --toolbarbutton-inner-padding: 7px !important;
+}
+:root:root:root:root #back-button > .toolbarbutton-icon {
+    border-radius: 50% !important;
+    background-color: var(--photon-back) !important;
+    outline: var(--photon-back-outline) 1px solid !important;
+    box-shadow: 0 0 4px var(--photon-back-shadow) !important;
+    margin-inline-start: 1px !important;
+}
+:root:root:root:root #back-button:not([disabled]):hover > .toolbarbutton-icon {
+    background-color: var(--photon-back-hover) !important;
+    box-shadow: 0 0 5px var(--photon-back-shadow-hover) !important;
+}
+:root:root:root:root #back-button:not([disabled]):hover:active > .toolbarbutton-icon {
+    background-color: var(--photon-back-active) !important;
+}
+
+/* ---------- Downloads button ----------
+   The theme swaps the start/finish animation for old sprite sheets that no longer
+   fit Firefox's current markup, so they showed split in half. Hide them: the
+   progress ring and the arrow still work. */
+#downloads-indicator-start-image,
+#downloads-indicator-finish-image {
+    display: none !important;
+}
+
+/* With the animation images hidden, Firefox still hides the normal icon for the
+   ~3 seconds the animation would have lasted, so the button seemed to vanish.
+   Keep the icon showing. (user.js also sets browser.download.animateNotifications
+   to false, which stops Firefox from starting the animation at all.) */
+#downloads-indicator-icon,
+#downloads-button[notification] #downloads-indicator-icon {
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* ---------- Icons on a highlighted row ----------
+   In the URL bar dropdown the selected suggestion is blue with white text, but its
+   icons (search glass, clock, etc.) kept their dark light-mode color. Same color as
+   the text. Colored site icons are not touched. */
+.urlbarView-row[selected] :is(.urlbarView-favicon, .urlbarView-type-icon, .urlbarView-icon,
+                              .urlbarView-dyn-action-icon, .urlbarView-no-wrap image) {
+    -moz-context-properties: fill, fill-opacity !important;
+    fill: var(--pc-on-accent) !important;
+    color: var(--pc-on-accent) !important;
+}
+
+/* ---------- Permission / popup icons in the address bar ----------
+   (the "persistent storage" icon showed as a dark purple block while its popup
+   was open). Use the text color, with a soft highlight while open, like Photon. */
+.notification-anchor-icon {
+    -moz-context-properties: fill, fill-opacity !important;
+    fill: currentColor !important;
+    fill-opacity: .8 !important;
+}
+.notification-anchor-icon:hover,
+.notification-anchor-icon[open] {
+    fill-opacity: 1 !important;
+    background-color: var(--pc-hover-strong) !important;
+}
+/* Use the active theme's toolbar text color for toolbar icons. */
+:root[lwtheme] :is(#nav-bar, #PersonalToolbar) {
+    color: var(--toolbar-color, #15141a) !important;
+    --toolbarbutton-icon-fill: var(--toolbar-color, #15141a) !important;
+}
+
+/* Keep the address field text and its background readable together. */
+:root[lwtheme] #urlbar {
+    --pc-field: #f9f9fa;
+    --pc-field-hover: #ffffff;
+    color: #15141a !important;
+    --toolbar-field-color: #15141a !important;
+    --toolbar-field-focus-color: #15141a !important;
+    --urlbar-icon-fill-opacity: .8;
+}
+:root[lwtheme] #urlbar-input {
+    color: #15141a !important;
+}
+/* Keep the field edge visible even when the theme border is transparent. */
+#urlbar-background,
+#urlbar .urlbar-background {
+    border-color: #8c8c95 !important;
+}
+
+/* Recolor known monochrome site icons on light selected tabs only. */
+.tabbrowser-tab[selected] .tab-icon-image:is(
+    [src*="github"], [src*="oaistatic"], [src*="openai"], [src*="chatgpt"],
+    [src*="x.com"], [src*="twimg"], [src*="twitter"], [src*="vercel"]
+),
+.tabbrowser-tab[selected]:is(
+    [image*="github"], [image*="oaistatic"], [image*="openai"], [image*="chatgpt"],
+    [image*="x.com"], [image*="twimg"], [image*="twitter"], [image*="vercel"]
+) .tab-icon-image {
+    filter: var(--pc-fav-filter) !important;
+}
+/* Built-in tab icon colors */
+.tabbrowser-tab .tab-icon-image:is(
+    [src="chrome://global/skin/icons/settings.svg"],
+    [src="chrome://mozapps/skin/extensions/extension.svg"]
+) {
+    -moz-context-properties: fill, fill-opacity !important;
+    color: var(--pc-strip-text) !important;
+    fill: currentColor !important;
+    fill-opacity: 1 !important;
+}
+.tabbrowser-tab[selected] .tab-icon-image:is(
+    [src="chrome://global/skin/icons/settings.svg"],
+    [src="chrome://mozapps/skin/extensions/extension.svg"]
+) {
+    color: var(--pc-tab-text-selected) !important;
+}
+/* Menu and download panel colors */
+:root {
+    --pc-menu-bg: #38383d;
+    --pc-menu-text: #fbfbfe;
+}
+@media (prefers-color-scheme: light) {
+    :root {
+        --pc-menu-bg: #ffffff;
+        --pc-menu-text: #15141a;
+    }
+}
+:root[lwthemetextcolor="dark"] {
+    --pc-menu-bg: #ffffff;
+    --pc-menu-text: #15141a;
+}
+:root[lwtheme] {
+    --pc-menu-bg: #f9f9fa;
+    --pc-menu-text: #15141a;
+}
+:is(#appMenu-popup, #unified-extensions-panel, #downloadsPanel) {
+    --arrowpanel-background: var(--pc-menu-bg) !important;
+    --arrowpanel-color: var(--pc-menu-text) !important;
+    --panel-background: var(--pc-menu-bg) !important;
+    --panel-color: var(--pc-menu-text) !important;
+    color: var(--pc-menu-text) !important;
+}
+:is(#appMenu-popup, #unified-extensions-panel, #downloadsPanel)::part(content),
+:is(#appMenu-mainView, #unified-extensions-view, #downloadsPanel-mainView),
+#downloadsPanel-multiView {
+    background: var(--pc-menu-bg) !important;
+    color: var(--pc-menu-text) !important;
+}
+:is(#appMenu-popup, #unified-extensions-panel, #downloadsPanel) .panel-subview-body {
+    background: var(--pc-menu-bg) !important;
+    color: var(--pc-menu-text) !important;
+}
+:is(#appMenu-popup, #unified-extensions-panel, #downloadsPanel)
+:is(.toolbarbutton-text, .unified-extensions-item-name, .downloadTarget, .downloadDetails) {
+    color: var(--pc-menu-text) !important;
+}
+#appMenu-popup .toolbarbutton-icon {
+    -moz-context-properties: fill, fill-opacity !important;
+    fill: var(--pc-menu-text) !important;
+}
+/* Match monochrome website icons after their favicon URL changes. */
+:root[lwtheme] .tabbrowser-tab[selected]:is(
+    [label="Settings"], [label*="ChatGPT" i], [label*="GitHub" i],
+    [label="X"], [label$=" / X"], [label*="Twitter" i], [label*="Vercel" i],
+    [label*="OpenAI" i]
+):not([image^="chrome:"]) .tab-icon-image:not([src^="chrome:"]) {
+    filter: brightness(0) !important;
+}
+@media (prefers-color-scheme: light) {
+    :root:not([lwtheme]) .tabbrowser-tab[selected]:is(
+        [label="Settings"], [label*="ChatGPT" i], [label*="GitHub" i],
+        [label="X"], [label$=" / X"], [label*="Twitter" i], [label*="Vercel" i],
+        [label*="OpenAI" i]
+    ):not([image^="chrome:"]) .tab-icon-image:not([src^="chrome:"]) {
+        filter: brightness(0) !important;
+    }
+}

@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.5
+
+- Fixed the 3 bar menu, extension panel and downloads panel colours on custom themes. Text and icons should be visible again.
+- Fixed the missing border around the URL bar.
+- Fixed white site icons on light tabs (ChatGPT, GitHub, X and a few others), even after the site changes its favicon.
+- Fixed the cutout look on icons in dark mode. No more outlines around site icons.
+- Fixed missing icon files for sunny weather, shipping and the Developer Edition logo.
+
 ## v0.4
 - Custom themes from addons.mozilla.org now work: the theme's colors and picture show through, selected tab keeps the theme's own color, blue tab line only if the theme asks for one. (experimental)
 - theme.css: zap's light/dark rules no longer override third-party themes ([lwtheme=""] -> [lwtheme]).

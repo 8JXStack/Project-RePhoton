@@ -750,7 +750,7 @@
 		fill: currentColor !important;
 	}
 	.weatherIcon.iconId1 {
-		content: url("./icons/weather/sunny.svg") !important;
+		content: url("./icons/weather/sun.svg") !important;
 	}
 	.weatherIcon.iconId2 {
 		content: url("./icons/weather/mostly-sunny.svg") !important;
@@ -2255,7 +2255,7 @@
 		content: url("./icons/quality.svg") !important;
 	}
 	.shipping {
-		content: url("./icons/shipping.svg") !important;
+		content: url("./icons/packaging.svg") !important;
 	}
 	.competitiveness {
 		content: url("./icons/competitiveness.svg") !important;

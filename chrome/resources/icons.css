@@ -30,7 +30,7 @@
 		--quantum-logo: url("./icons/quantum/firefox-logo-beta.svg") !important;
 	}
 	@media -moz-pref("uc.logo.quantum-dev") {
-		--quantum-logo: url("./icons/quantum/firefox-logo-dev.svg") !important;
+		--quantum-logo: url("./icons/quantum/firefox-logo-developer-edition.svg") !important;
 	}
 	@media -moz-pref("uc.logo.quantum-nightly") {
 		--quantum-logo: url("./icons/quantum/firefox-logo-nightly.svg") !important;
@@ -497,17 +497,12 @@ img[src="chrome://browser/content/shopping/assets/shopping.svg"] {
 .dismiss-button:not(#fxview-tab-row-secondary-button) {
 	background-image: url("./icons/close.svg") !important;
 }
-#downloads-indicator-anchor {
-	list-style-image: url("./icons/download-icons.svg#arrow-with-bar") !important;
-}
-/* I can't be bothered to remake the animation lol */
-#downloads-indicator-progress-outer {
-	border-width: 2px !important;
-	border-color: var(--toolbarbutton-icon-fill) !important;
-}
-#downloads-indicator-progress-inner {
-	width: 12px !important;
-	height: 12px !important;
+/* Put the Photon arrow on the icon, leaving the progress container to Firefox. */
+#downloads-indicator-icon {
+    list-style-image: url("./icons/download-icons.svg#arrow-with-bar") !important;
+    -moz-context-properties: fill, fill-opacity !important;
+    fill: var(--toolbarbutton-icon-fill, currentColor) !important;
+    fill-opacity: var(--toolbarbutton-icon-fill-opacity, 1) !important;
 }
 /* transition for downloads */
 #downloads-indicator-start-image {
