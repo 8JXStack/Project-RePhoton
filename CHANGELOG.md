@@ -1,6 +1,6 @@
 # Changelog
 
-## v0.6.1
+## v0.7
 
 - Popup buttons (permissions, saved passwords, add-ons, bookmarks): no more white outlines or double
   layers, and the split "Don't save" button is in one piece again.
