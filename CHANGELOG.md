@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.6.1
+
+- Popup buttons (permissions, saved passwords, add-ons, bookmarks): no more white outlines or double
+  layers, and the split "Don't save" button is in one piece again.
+- Custom themes: the selected tab always has a stripe, in the theme's color if it has one and Photon's
+  blue if not. Private windows have it too.
+
 ## v0.6
 
 - Downloads button: Photon's start and finish animations are back (switched off since v0.4), and the

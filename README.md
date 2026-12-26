@@ -45,7 +45,8 @@ telemetry, sponsored tiles). RePhoton does not need it.
 
 Install a theme from Add-ons > Themes and RePhoton keeps its square tabs, flat bars and Photon icons, but
 uses the theme's colors. Choose Default, Light or Dark to go back to RePhoton's own palettes. Themes with
-background pictures show the picture too.
+background pictures show the picture too. The selected tab always has a stripe on top: in the theme's color
+if it sets one, in Photon's blue if not.
 
 
 ## What changed from upstream

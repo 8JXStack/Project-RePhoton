@@ -372,10 +372,6 @@ moz-button:is(.primary,
 [default="true"]):not([type="menu"]) {
 	margin-inline-start: 0 !important;
 }
-/* I was stubbbbbboooooorrrrrnnnnnn */
-#editBookmarkPanelRemoveButton {
-	background-color: #0002 !important;
-}
 #tab-group-editor-button-cancel {
 	margin-inline-start: 0 !important;
 }
@@ -385,8 +381,6 @@ moz-button:is(.primary,
 [slot="primary"],
 [default="true"],
 :has(+ moz-button-group)),
-.popup-notification-secondary-button,
-#editBookmarkPanelRemoveButton,
 button > span.labelled.button-background[type="default"][part="button"],
 .action-buttons button.secondary {
 	background-color: #aaa2 !important;
