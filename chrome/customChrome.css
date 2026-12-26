@@ -529,60 +529,49 @@ toolbarbutton#urlbar-searchmode-switcher:hover {
 
 /* ---------- Popup (doorhanger) buttons: Photon's full-width footer ----------
    Firefox 64: flat, square buttons edge to edge along the bottom of the popup
-   (one button = full width, two = half each). The theme already colors the buttons
-   (blue main button, grey others); an earlier version of this block added padding
-   and a background on the outer element too, which showed up as a second,
-   brighter layer around each button. Layout only now.
-   TWEAK: --pc-popup-pad is the popup's own padding; change it if the buttons stop
-   short of the edges or poke past them. */
-:root {
-    --pc-popup-pad: 24px;
-    --pc-popup-bottom-extra: 12px;   /* TWEAK: raise if a stripe shows under the buttons, lower if they get clipped */
+   (one button = full width, two = half each) with only a thin line above them.
+   Covers the permission, password and add-on popups, the bookmark popup, etc.
+   Firefox now builds these from <moz-button>, which keeps the button itself
+   inside it where ::part() from this file can't reach, so it is styled through
+   the variables it reads. The colors are in resources/panels.css. */
+moz-button-group.panel-footer:not(.tab-group-create-actions) {
+    align-items: stretch !important;
 }
-
-.popup-notification-button-container {
-    gap: 0 !important;
-    padding: 0 !important;
-    margin: 8px calc(-1 * var(--pc-popup-pad)) calc(-1 * (var(--pc-popup-pad) + var(--pc-popup-bottom-extra))) !important;
-    justify-content: stretch !important;
-}
-.popup-notification-primary-button,
-.popup-notification-secondary-button,
-.popup-notification-dropmarker {
+moz-button-group.panel-footer:not(.tab-group-create-actions) > moz-button {
     flex: 1 1 0 !important;
     width: auto !important;
     min-width: 0 !important;
-    min-height: 40px !important;
+    min-height: 0 !important;
     margin: 0 !important;
     padding: 0 !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
+    --button-border: 1px solid transparent !important;   /* no outline around grey buttons */
+    --button-border-color: transparent !important;
+    --button-border-color-hover: transparent !important;
+    --button-border-color-active: transparent !important;
+    --button-border-color-selected: transparent !important;
+    --button-border-color-disabled: transparent !important;
+    --button-border-radius: 0px !important;
+    --button-size-icon: 38px !important;          /* arrow half of a split button */
+    --button-gap-split: 0px !important;
+    --button-split-separator-height: 100% !important;
+    --button-split-separator-background-color: color-mix(in srgb, currentColor 20%, transparent) !important;
+    --focus-outline-offset: -3px !important;      /* keep the focus ring inside */
 }
-.popup-notification-dropmarker { flex: 0 0 auto !important; min-width: 38px !important; }
-
-/* Keyboard focus: thin ring inside the button so it is not clipped at the edges */
-.popup-notification-primary-button:focus-visible,
-.popup-notification-secondary-button:focus-visible,
-.popup-notification-dropmarker:focus-visible {
-    outline: 2px solid #0a84ff !important;
-    outline-offset: -3px !important;
+moz-button-group.panel-footer > moz-button:not([type="primary"]) {
+    --button-background-color: #aaa2 !important;
+    --button-background-color-hover: #aaa4 !important;
+    --button-background-color-active: #1113 !important;
+    --button-background-color-selected: #aaa4 !important;
 }
-
-/* ---------- Bookmark popup buttons ----------
-   Firefox now uses <moz-button> here, which the theme's footer rules miss, so the
-   pair sat jammed against the bottom edge. Same footer as the other popups. */
-#editBookmarkPanel .panel-footer {
-    gap: 0 !important;
+/* Inside split buttons ("Don't save" + arrow): the line along the top, and an
+   arrow half that stays narrow instead of taking half the space. */
+button > span.button-background[type="split"] {
+    border-top: solid 1px color-mix(in srgb, transparent 80%, currentColor) !important;
 }
-#editBookmarkPanel .panel-footer > moz-button {
-    flex: 1 1 0 !important;
-    margin: 0 !important;
-}
-#editBookmarkPanel .panel-footer > moz-button::part(button) {
-    width: 100% !important;
-    min-height: 40px !important;
-    margin: 0 !important;
-    border-radius: 0 !important;
+#chevron-button {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    height: auto !important;   /* as tall as the button beside it */
 }
 
 /* ---------- Photon's round back button ----------
