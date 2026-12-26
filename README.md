@@ -1,6 +1,6 @@
 # RePhoton
 
-A **Photon** look for Firefox 163 and its **Nova** redesign, in dark and light.
+A **Photon** look for Firefox 162 and its **Nova** redesign, in dark and light.
 
 RePhoton is [zap's Cool Photon Theme](https://github.com/zapSNH/zapsCoolPhotonTheme) (v150) plus a
 compatibility layer that fixes what Nova broke. The project mostly fixes light mode, since in zap's project, light mode broke. Not affiliated with or endorsed by Mozilla.
@@ -68,7 +68,7 @@ Sizes and colors you may want to change are marked `TWEAK` or live in the palett
 
 ## Known issues
 
-- Tested on Firefox 163.0, Windows 11. Light mode being the most tested since this fork is the mean reason it exists.
+- Tested on Firefox 162.0, Windows 11. Light mode being the most tested since this fork is the mean reason it exists.
 - Nova changes its markup often; expect selectors to break in later versions.
 - The unified search button (engine icon plus arrow, left of the address bar) is turned off by `user.js`
   (`browser.urlbar.scotchBonnet.enableOverride`). If you skip `user.js` it may show cut off on fresh installs.
