@@ -226,8 +226,13 @@
 }
 #trustpanel-connection-icon {
 	list-style-image: url("./icons/large-connection-mixed-active-loaded.svg") !important;
-	#trustpanel-popup[connection^="secure"] & {
+	/* Same states Firefox itself treats as secure: internal, extension, file and
+	   localhost pages are secure; an overridden certificate is not. */
+	#trustpanel-popup:is([connection^="secure"], [connection="extension"], [connection="chrome"], [connection="file"]):not([connection="secure-cert-user-overridden"]) & {
 		list-style-image: url("./icons/connection-secure.svg") !important;
+	}
+	#trustpanel-popup[connection="net-error-page"] & {
+		list-style-image: url("./icons/info.svg") !important;
 	}
 }
 /* Changes the extension icon to Photon's */

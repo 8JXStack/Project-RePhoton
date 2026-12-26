@@ -1,0 +1,112 @@
+/* RePhoton: Nova port of zap's Cool Photon Theme. GPL-3.0, see ../LICENSE. */
+/* ===== customContent.css: new tab page, Settings and Add-ons page tweaks ===== */
+
+/* ---------- Add-ons page: the "multiplied" gear / more / remove buttons ----------
+   The theme paints its own icon as a tiled background image on these buttons,
+   but Nova already draws an icon inside them, so you got both (the theme's copy
+   repeating in a dark color). Drop the theme's copy and keep Nova's. */
+@-moz-document url("about:addons") {
+    .more-options-button,
+    addon-card .more-options-button,
+    .mlmodel-remove-addon-button {
+        background-image: none !important;
+    }
+}
+
+/* ---------- Shortcut tiles: make the site icons show up ----------
+   Nova's tile structure: .tile > .icon-stack > .icon-wrapper > .top-site-icon
+   .icon-stack was collapsing to 0x0 and taking the icon with it. */
+@-moz-document url("about:newtab"), url("about:home") {
+    .top-site-outer .tile .icon-stack {
+        width: 100% !important;
+        height: 100% !important;
+        flex: 1 1 auto !important;
+    }
+    .top-site-outer .tile .icon-wrapper {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 100% !important;
+        height: 100% !important;
+    }
+    .top-site-outer .tile .icon-wrapper .top-site-icon {
+        width: 100% !important;
+        height: 100% !important;
+        min-width: 48px !important;
+        min-height: 48px !important;
+        background-position: center !important;
+        background-repeat: no-repeat !important;
+    }
+}
+
+/* ---------- Optional custom logo on the new tab page ----------
+   Put your own PNG next to this file, name it logo.png, and remove the markers:
+@-moz-document url("about:home"), url("about:newtab") {
+    .logo-and-wordmark .logo {
+        background-image: url("logo.png") !important;
+        background-size: contain !important;
+        background-repeat: no-repeat !important;
+    }
+}
+*/
+
+/* ---------- Switches (Wallpapers / Widgets / Shortcuts) ----------
+   The theme made the unchecked track transparent, so only the dot showed. */
+@-moz-document url("about:newtab"), url("about:home"), url-prefix("about:preferences") {
+    moz-toggle,
+    .toggle-button {
+        --toggle-background-color: rgba(255,255,255,.2) !important;
+        --toggle-border-color: rgba(255,255,255,.5) !important;
+        --toggle-border-color-hover: rgba(255,255,255,.75) !important;
+    }
+    moz-toggle:not([pressed])::part(button) {
+        background-color: rgba(255,255,255,.2) !important;
+        border: 1px solid rgba(255,255,255,.5) !important;
+    }
+    @media (prefers-color-scheme: light) {
+        moz-toggle,
+        .toggle-button {
+            --toggle-background-color: rgba(12,12,13,.15) !important;
+            --toggle-border-color: rgba(12,12,13,.5) !important;
+            --toggle-border-color-hover: rgba(12,12,13,.75) !important;
+        }
+        moz-toggle:not([pressed])::part(button) {
+            background-color: rgba(12,12,13,.15) !important;
+            border: 1px solid rgba(12,12,13,.5) !important;
+        }
+    }
+}
+
+/* ---------- Settings and Add-ons: the selected sidebar entry ----------
+   The theme removes Nova's pill behind the selected entry but left its text
+   white, so on the light theme the entry vanished. Photon marks it in blue. */
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("about:addons") {
+    button[role="tab"][selected] {
+        color: var(--photon-accent, #0a84ff) !important;
+    }
+}
+
+/* ---------- Settings page: search box sat too high ---------- */
+@-moz-document url-prefix("about:preferences") {
+    #search-container {
+        padding-block-start: 20px !important;   /* TWEAK */
+    }
+}
+
+/* ---------- Settings: the back arrow in sub-page headings looked "multiplied" ----------
+   The theme paints its arrow as a background image without saying "don't repeat",
+   so it tiles across the button. Stop the tiling and size it to the icon. */
+@-moz-document url-prefix("about:preferences"), url("about:newtab"), url("about:home") {
+    .back-button,
+    .arrow-button,
+    .menu-button,
+    .context-menu-button,
+    .weatherButtonContextMenu {
+        background-repeat: no-repeat !important;
+        background-position: center !important;
+    }
+    .back-button,
+    .arrow-button {
+        background-size: 12px !important;
+    }
+}

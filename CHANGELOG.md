@@ -1,5 +1,27 @@
 # Changelog
 
+## v0.6
+
+- Downloads button: Photon's start and finish animations are back (switched off since v0.4), and the
+  arrow no longer sits on top of the progress ring.
+- Firefox's built-in Dark theme: no more grey boxes behind the tab close buttons.
+- Added `chrome/customContent.css`, which the theme loads but the repository did not include.
+- Light mode: the menu bar (Alt key), tab close and mute buttons, default page icons and sound badges
+  were dark on the navy tab strip. The selected entry in the Settings and Add-ons sidebars was white on white.
+- Vertical tabs: titles are readable in light mode.
+- Tabs picked with Ctrl/Shift+click stand out, and hovering a tab shows again.
+- Custom themes: works with Firefox's renamed theme colors, so the toolbar, address bar, menus and
+  selected tab take the theme's colors again.
+- Address bar: blue focus border is back; no second frame around the open field at normal density.
+- Main menu: row text lines up and the Find row is no longer cut through.
+- Bookmark popup: full-width buttons.
+- The padlock in the site information panel shows the right icon for secure and insecure pages.
+- Site icons are only darkened on pages that really are GitHub, X, ChatGPT and so on, not on any page
+  that mentions them.
+- Windows with accent color on title bars: tab strip text follows the accent color (not yet tried on
+  Windows).
+- Fixed the Beta, Developer Edition and Nightly logo options in `preferences.json`.
+
 ## v0.5
 
 - Fixed the 3 bar menu, extension panel and downloads panel colours on custom themes. Text and icons should be visible again.

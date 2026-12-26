@@ -84,14 +84,13 @@
    Light or Dark in Add-ons > Themes to go back to RePhoton's own palettes. */
 :root[lwtheme] {
     --pc-strip: transparent;
-    --pc-toolbar: var(--toolbar-bgcolor, #f9f9fa);
-    --pc-tab-selected: var(--tab-selected-bgcolor, var(--toolbar-bgcolor, #f9f9fa));
+    --pc-toolbar: var(--toolbar-background-color, #f9f9fa);
+    --pc-tab-selected: var(--pc-toolbar);
     --pc-tab-accent: var(--lwt-tab-line-color, transparent);
     --pc-field: var(--toolbar-field-background-color, #ffffff);
     --pc-field-hover: var(--toolbar-field-background-color, #ffffff);
-    --pc-panel: var(--arrowpanel-background, var(--toolbar-bgcolor, #ffffff));
+    --pc-panel: var(--panel-background-color, #ffffff);
     --pc-border: var(--toolbar-field-border-color, color-mix(in srgb, currentColor 30%, transparent));
-    --pc-sep: color-mix(in srgb, currentColor 15%, transparent);
     --pc-hover: color-mix(in srgb, currentColor 10%, transparent);
     --pc-hover-strong: color-mix(in srgb, currentColor 12%, transparent);
     --pc-bar-border: var(--chrome-content-separator-color, color-mix(in srgb, currentColor 20%, transparent));
@@ -101,13 +100,18 @@
     --pc-accent: var(--lwt-tab-line-color, #0a84ff);
     --pc-on-accent: #fff;
     --pc-strip-text: var(--lwt-text-color, rgb(251,251,254));
-    --pc-tab-text-selected: var(--tab-selected-textcolor, var(--toolbar-color, rgb(21,20,26)));
+    --pc-tab-text-selected: var(--toolbar-text-color, rgb(21,20,26));
     --pc-tab-line: transparent;
     --pc-fav-filter: none;
 }
-
-/* Keep the listed monochrome favicons visible on light theme tabs. */
-:root[lwtheme][lwthemetextcolor="dark"] { --pc-fav-filter: brightness(0); }
+/* Firefox always has a default selected-tab color, so only use these when the
+   theme itself sets one (it then appears in the root style attribute). */
+:root[lwtheme][style*="--tab-background-color-selected:"] {
+    --pc-tab-selected: var(--tab-background-color-selected);
+}
+:root[lwtheme][style*="--tab-text-color-selected:"] {
+    --pc-tab-text-selected: var(--tab-text-color-selected);
+}
 
 /* ---------- Variables ---------- */
 :root {
@@ -129,7 +133,9 @@
 }
 /* The theme sets its own greys on these; make them agree with ours */
 :root:root:root:root:not([lwtheme]) {
-    --toolbar-bgcolor: var(--pc-toolbar) !important;
+    --toolbar-background-color: var(--pc-toolbar) !important;   /* Firefox's name */
+    --tab-background-color-selected: var(--pc-toolbar) !important;
+    --toolbar-bgcolor: var(--pc-toolbar) !important;            /* zap's files */
     --tab-selected-bgcolor: var(--pc-toolbar) !important;
 }
 
@@ -155,6 +161,12 @@
 }
 .tab-content { padding-block: 0 !important; }
 
+/* Buttons without a fill until hovered (tab close X, panel icon buttons): under
+   Firefox's built-in Dark theme they picked up the theme's grey button color. */
+@media not (forced-colors) {
+    :root:not([lwtheme]) { --button-background-color-ghost: transparent !important; }
+}
+
 /* Selected tab: accent line on top, same color as the toolbar.
    The theme uses an ID-strength selector, so this one is stronger on purpose. */
 .tabbrowser-tab[selected] .tab-background { border-top: 2px solid var(--pc-tab-accent) !important; }
@@ -162,12 +174,41 @@
     background: var(--pc-tab-selected) !important;
 }
 
-.tabbrowser-tab:not([selected]) .tab-background { background: transparent !important; }
-.tabbrowser-tab:not([selected]) .tab-stack {
-    border-inline-start: 1px solid var(--pc-sep);
+.tabbrowser-tab:not([selected], [multiselected]) .tab-background { background: transparent !important; }
+/* Tabs picked with Ctrl/Shift+click need to stand out from the rest */
+.tabbrowser-tab[multiselected]:not([selected]) .tab-background {
+    background: color-mix(in srgb, var(--pc-strip-text) 18%, transparent) !important;
+    border-top: 2px solid var(--pc-tab-accent) !important;
 }
-.tabbrowser-tab:not([selected]):hover .tab-background {
-    background: var(--pc-hover) !important;
+.tabbrowser-tab:not([selected]) .tab-stack {
+    border-inline-start: 1px solid color-mix(in srgb, var(--pc-strip-text) 15%, transparent);
+}
+.tabbrowser-tab:not([selected], [multiselected]):hover .tab-background {
+    background: color-mix(in srgb, var(--pc-strip-text) 10%, transparent) !important;
+}
+
+/* Vertical tabs sit on the sidebar, not on the strip, so they take the
+   sidebar's text color. Without this their titles are white on light gray. */
+#tabbrowser-tabs[orient="vertical"] {
+    --pc-strip-text: var(--sidebar-text-color, light-dark(rgb(21,20,26), rgb(251,251,254)));
+}
+
+/* Firefox colors the default page icon and the sound badge from its own tab and
+   strip variables, which stay dark on the navy strip of the light theme. Point
+   them at the strip colors. Themes from Add-ons keep their own. */
+:root:not([lwtheme]) #tabbrowser-tabs {
+    --tab-text-color: var(--pc-strip-text) !important;
+    --tab-text-color-hover: var(--pc-strip-text) !important;
+    --tab-text-color-selected: var(--pc-tab-text-selected) !important;
+    --toolbox-text-color: var(--pc-strip-text) !important;
+    --toolbox-text-color-inactive: var(--pc-strip-text) !important;
+    --toolbox-background-color: var(--pc-strip) !important;
+    --toolbox-background-color-inactive: var(--pc-strip) !important;
+}
+:root:not([lwtheme]) #tabbrowser-tabs[orient="vertical"] {
+    --toolbox-background-color: var(--sidebar-background-color) !important;
+    --toolbox-background-color-inactive: var(--sidebar-background-color) !important;
+    --lwt-accent-color: var(--sidebar-background-color) !important;
 }
 
 /* Tab close button: Firefox's own X (the theme swaps in a thinner one) */
@@ -176,15 +217,47 @@
 }
 
 /* Text and icon colors on the strip. Light mode has a navy strip (Photon's
-   default look), so unselected tabs and window buttons need light text. */
+   default look), so unselected tabs, window buttons and the menu bar (Alt key)
+   need light text. */
 #TabsToolbar,
-#titlebar {
+#titlebar,
+:root:not([lwtheme]) #toolbar-menubar {
     color: var(--pc-strip-text) !important;
     --toolbarbutton-icon-fill: var(--pc-strip-text) !important;
 }
+/* The menu bar row is part of the strip, also when --pc-strip is changed. */
+:root:not([lwtheme]) #toolbar-menubar {
+    background-color: var(--pc-strip) !important;
+}
+/* Menu names (File, Edit ...). Windows gives them their own dark hover color. */
+:root:not([lwtheme]) #main-menubar > menu:not([disabled]) {
+    color: var(--pc-strip-text) !important;
+}
+:root:not([lwtheme]) #main-menubar > menu:is([_moz-menuactive], [open]):not([disabled]) {
+    background-color: color-mix(in srgb, var(--pc-strip-text) 18%, transparent) !important;
+}
+/* Windows "show accent color on title bars": the theme paints the tab strip with
+   the accent color, so the strip text has to follow it (white text is unreadable
+   on a light accent). Unfocused windows keep the normal strip. */
+@media (-moz-platform: windows) and (-moz-windows-accent-color-in-titlebar) {
+    :root:not([lwtheme]) :is(#TabsToolbar, #toolbar-menubar):not(:-moz-window-inactive) {
+        --pc-strip: ActiveBorder;
+        --pc-strip-text: AccentColorText;
+    }
+}
+
 .tabbrowser-tab .tab-label { color: var(--pc-strip-text) !important; }
 .tabbrowser-tab[selected] .tab-label { color: var(--pc-tab-text-selected) !important; }
 .tabbrowser-tab[selected] { --toolbarbutton-icon-fill: var(--pc-tab-text-selected) !important; }
+/* The close and sound buttons keep the system's dark text color otherwise, which
+   is nearly invisible on the navy strip of the light theme. */
+.tabbrowser-tab :is(.tab-close-button, .tab-audio-button) {
+    color: var(--pc-strip-text) !important;
+    fill: currentColor !important;
+}
+.tabbrowser-tab[selected] :is(.tab-close-button, .tab-audio-button) {
+    color: var(--pc-tab-text-selected) !important;
+}
 
 /* Photon's selected tab also has a thin line on each side */
 .tabbrowser-tab[selected] {
@@ -256,6 +329,10 @@
 }
 #urlbar { margin-block: 1px !important; }
 
+/* At normal density Firefox grows the open field 8px past its own edges, which
+   drew a second frame around it. Compact density already uses 0. */
+:root, #urlbar, #urlbar[uidensity] { --urlbar-background-overhang-open: 0px !important; }
+
 #urlbar,
 #urlbar *,
 #searchbar { border-radius: 0 !important; }
@@ -269,7 +346,7 @@
     border: 1px solid var(--pc-border) !important;
 }
 #urlbar[focused] > #urlbar-background,
-#urlbar[focused]:not([suppress-focus-border]) > #urlbar-background {
+#urlbar[focused] > .urlbar-background {
     outline: 1px solid var(--pc-accent) !important;
     outline-offset: -1px !important;
     border-color: var(--pc-accent) !important;
@@ -359,12 +436,6 @@ toolbarbutton#urlbar-searchmode-switcher:hover {
     background: var(--pc-hover-strong) !important;
 }
 
-/* Main menu rows without an icon (Tab groups, Create a New Profile)
-   line up with the text of rows that have one */
-#appMenu-mainView .panel-subview-body > .subviewbutton:not(.subviewbutton-iconic) > .toolbarbutton-text {
-    margin-inline-start: 24px !important;
-}
-
 /* ---------- Main menu text alignment ----------
    Every row's text carries a 24px start margin (room for an icon). Rows with an
    icon ALSO have the icon in front of the text, so their text sat 24px too far
@@ -381,11 +452,28 @@ toolbarbutton#urlbar-searchmode-switcher:hover {
     margin-inline-start: 0 !important;
 }
 
+/* Rows without an icon line up with the text of rows that have one. Listed by id:
+   Firefox no longer marks rows that have an icon, so a "not iconic" selector
+   matches every row. */
+:is(#appMenu-tab-groups-button, #appMenu-new-ai-window-button,
+    #appMenu-new-classic-window-button, #appMenu-chats-history-button,
+    #appMenu-unified-extensions-button, #appMenu-referrals-button) > .toolbarbutton-text {
+    margin-inline-start: 24px !important;
+}
+#appMenu-create-profile-button > .toolbarbutton-icon {
+    list-style-image: url("./resources/icons/profiles.svg") !important;
+    margin-inline-end: var(--appmenu-icon-inline-end) !important;
+}
+#appMenu-create-profile-button > .toolbarbutton-text {
+    margin-inline-start: 0 !important;
+}
+
 /* The theme only gives the Find row its 8px gap (where the zoom separator line is
    drawn) when a pref is off; current Firefox turns it on, the gap went missing and
    the line cut through the bottom of the Find in Page icon. Put the gap back. */
-#appMenu-translate-button { margin-bottom: 0 !important; }
-#appMenu-find-button2 { margin-bottom: 8px !important; }
+/* (Two ids, to beat the "margin: 0" rule for menu rows above.) */
+#appMenu-popup #appMenu-translate-button { margin-bottom: 0 !important; }
+#appMenu-popup #appMenu-find-button2 { margin-bottom: 8px !important; }
 
 /* ---------- Reload <-> Stop animation (Firefox 64 sprites) ----------
    Sprite = 468x20, 26 frames of 18x20. Plays when loading starts (stop button
@@ -480,6 +568,23 @@ toolbarbutton#urlbar-searchmode-switcher:hover {
     outline-offset: -3px !important;
 }
 
+/* ---------- Bookmark popup buttons ----------
+   Firefox now uses <moz-button> here, which the theme's footer rules miss, so the
+   pair sat jammed against the bottom edge. Same footer as the other popups. */
+#editBookmarkPanel .panel-footer {
+    gap: 0 !important;
+}
+#editBookmarkPanel .panel-footer > moz-button {
+    flex: 1 1 0 !important;
+    margin: 0 !important;
+}
+#editBookmarkPanel .panel-footer > moz-button::part(button) {
+    width: 100% !important;
+    min-height: 40px !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+}
+
 /* ---------- Photon's round back button ----------
    zap's theme only draws the circle in normal toolbar density and turns it into a
    small rounded square in compact density, which is what this setup uses.
@@ -502,23 +607,25 @@ toolbarbutton#urlbar-searchmode-switcher:hover {
     background-color: var(--photon-back-active) !important;
 }
 
-/* ---------- Downloads button ----------
-   The theme swaps the start/finish animation for old sprite sheets that no longer
-   fit Firefox's current markup, so they showed split in half. Hide them: the
-   progress ring and the arrow still work. */
-#downloads-indicator-start-image,
-#downloads-indicator-finish-image {
-    display: none !important;
+/* ---------- Downloads button: Photon's start and finish animations ----------
+   The theme ships the Firefox 64 sprite sheets (17 and 27 frames), but Firefox
+   now steps through 43 and 39 frames, so the frames landed half off. Give it the
+   real frame counts, and give the finish one its old timing: draw the checkmark,
+   hold it, then turn back into the arrow. */
+#downloads-indicator-start-image {
+    --anim-frames: 17 !important;
 }
-
-/* With the animation images hidden, Firefox still hides the normal icon for the
-   ~3 seconds the animation would have lasted, so the button seemed to vanish.
-   Keep the icon showing. (user.js also sets browser.download.animateNotifications
-   to false, which stops Firefox from starting the animation at all.) */
-#downloads-indicator-icon,
-#downloads-button[notification] #downloads-indicator-icon {
-    opacity: 1 !important;
-    visibility: visible !important;
+#downloads-indicator-finish-image {
+    --anim-frames: 26 !important;   /* Firefox counts this one from 0: 27 frames */
+}
+#downloads-button[animate][notification="finish"] #downloads-indicator-finish-image {
+    animation-name: rephoton-download-finish !important;
+}
+@keyframes rephoton-download-finish {
+    from   { transform: translateX(0);      animation-timing-function: steps(18); }
+    15.52% { transform: translateX(-360px); animation-timing-function: steps(1); }
+    93.1%  { transform: translateX(-360px); animation-timing-function: steps(8); }
+    to     { transform: translateX(-520px); }
 }
 
 /* ---------- Icons on a highlighted row ----------
@@ -547,21 +654,19 @@ toolbarbutton#urlbar-searchmode-switcher:hover {
 }
 /* Use the active theme's toolbar text color for toolbar icons. */
 :root[lwtheme] :is(#nav-bar, #PersonalToolbar) {
-    color: var(--toolbar-color, #15141a) !important;
-    --toolbarbutton-icon-fill: var(--toolbar-color, #15141a) !important;
+    color: var(--toolbar-text-color, #15141a) !important;
+    --toolbarbutton-icon-fill: var(--toolbar-text-color, #15141a) !important;
 }
 
-/* Keep the address field text and its background readable together. */
+/* Address field and its dropdown follow the theme's own colors. */
 :root[lwtheme] #urlbar {
-    --pc-field: #f9f9fa;
-    --pc-field-hover: #ffffff;
-    color: #15141a !important;
-    --toolbar-field-color: #15141a !important;
-    --toolbar-field-focus-color: #15141a !important;
     --urlbar-icon-fill-opacity: .8;
 }
-:root[lwtheme] #urlbar-input {
-    color: #15141a !important;
+:root[lwtheme] #urlbar[focused] .urlbar-background {
+    background: var(--toolbar-field-background-color-focus, var(--pc-field)) !important;
+}
+:root[lwtheme] .urlbarView {
+    color: var(--panel-text-color, inherit) !important;
 }
 /* Keep the field edge visible even when the theme border is transparent. */
 #urlbar-background,
@@ -569,14 +674,18 @@ toolbarbutton#urlbar-searchmode-switcher:hover {
     border-color: #8c8c95 !important;
 }
 
-/* Recolor known monochrome site icons on light selected tabs only. */
+/* Recolor known monochrome site icons on light selected tabs only. These match
+   the icon's address; Firefox 162 usually gives tabs a data: URL instead, and
+   then the page-title rules at the end of this file do the work. */
 .tabbrowser-tab[selected] .tab-icon-image:is(
-    [src*="github"], [src*="oaistatic"], [src*="openai"], [src*="chatgpt"],
-    [src*="x.com"], [src*="twimg"], [src*="twitter"], [src*="vercel"]
+    [src*="//github.githubassets.com/"], [src*="//github.com/"], [src*="oaistatic.com/"],
+    [src*="openai.com/"], [src*="//chatgpt.com/"], [src*="//x.com/"],
+    [src*="//abs.twimg.com/"], [src*="//twitter.com/"], [src*="vercel.com/"]
 ),
 .tabbrowser-tab[selected]:is(
-    [image*="github"], [image*="oaistatic"], [image*="openai"], [image*="chatgpt"],
-    [image*="x.com"], [image*="twimg"], [image*="twitter"], [image*="vercel"]
+    [image*="//github.githubassets.com/"], [image*="//github.com/"], [image*="oaistatic.com/"],
+    [image*="openai.com/"], [image*="//chatgpt.com/"], [image*="//x.com/"],
+    [image*="//abs.twimg.com/"], [image*="//twitter.com/"], [image*="vercel.com/"]
 ) .tab-icon-image {
     filter: var(--pc-fav-filter) !important;
 }
@@ -607,13 +716,9 @@ toolbarbutton#urlbar-searchmode-switcher:hover {
         --pc-menu-text: #15141a;
     }
 }
-:root[lwthemetextcolor="dark"] {
-    --pc-menu-bg: #ffffff;
-    --pc-menu-text: #15141a;
-}
 :root[lwtheme] {
-    --pc-menu-bg: #f9f9fa;
-    --pc-menu-text: #15141a;
+    --pc-menu-bg: var(--panel-background-color, #f9f9fa);
+    --pc-menu-text: var(--panel-text-color, #15141a);
 }
 :is(#appMenu-popup, #unified-extensions-panel, #downloadsPanel) {
     --arrowpanel-background: var(--pc-menu-bg) !important;
@@ -640,19 +745,17 @@ toolbarbutton#urlbar-searchmode-switcher:hover {
     -moz-context-properties: fill, fill-opacity !important;
     fill: var(--pc-menu-text) !important;
 }
-/* Match monochrome website icons after their favicon URL changes. */
-:root[lwtheme] .tabbrowser-tab[selected]:is(
-    [label="Settings"], [label*="ChatGPT" i], [label*="GitHub" i],
-    [label="X"], [label$=" / X"], [label*="Twitter" i], [label*="Vercel" i],
-    [label*="OpenAI" i]
-):not([image^="chrome:"]) .tab-icon-image:not([src^="chrome:"]) {
-    filter: brightness(0) !important;
-}
+/* Match monochrome website icons by page title. Keep these patterns tight: a
+   loose one such as [label*="GitHub"] also blackens the colored icon of any page
+   that merely mentions the name. Light tabs only, so dark themes are untouched. */
 @media (prefers-color-scheme: light) {
-    :root:not([lwtheme]) .tabbrowser-tab[selected]:is(
-        [label="Settings"], [label*="ChatGPT" i], [label*="GitHub" i],
-        [label="X"], [label$=" / X"], [label*="Twitter" i], [label*="Vercel" i],
-        [label*="OpenAI" i]
+    :root[lwtheme] { --pc-fav-filter: brightness(0); }
+    .tabbrowser-tab[selected]:is(
+        [label="ChatGPT"], [label^="ChatGPT - "],
+        [label="GitHub"], [label^="GitHub - "], [label^="GitHub · "], [label$=" · GitHub"],
+        [label="X"], [label$=" / X"], [label$=" / Twitter"],
+        [label="Vercel"], [label^="Vercel: "], [label$=" – Vercel"],
+        [label="OpenAI"], [label$=" | OpenAI"]
     ):not([image^="chrome:"]) .tab-icon-image:not([src^="chrome:"]) {
         filter: brightness(0) !important;
     }
