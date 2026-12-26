@@ -78,15 +78,15 @@
 /* ---------- Custom themes (installed from addons.mozilla.org) ----------
    When a third-party theme is active, keep RePhoton's shapes (square tabs, flat
    bars, Photon icons) but take everything else from the theme, like Photon did:
-   the theme's frame color or picture shows through the tab strip, the selected
-   tab keeps the theme's own tab color (it does not have to match the toolbar),
-   and the blue line only appears if the theme asks for one. Choose Default,
+   the theme's frame color or picture shows through the tab strip, and the selected
+   tab keeps the theme's own tab color (it does not have to match the toolbar).
+   The stripe on the selected tab is the theme's color if it has one, else
+   Photon's blue, so you can always tell which tab you are on. Choose Default,
    Light or Dark in Add-ons > Themes to go back to RePhoton's own palettes. */
 :root[lwtheme] {
     --pc-strip: transparent;
     --pc-toolbar: var(--toolbar-background-color, #f9f9fa);
     --pc-tab-selected: var(--pc-toolbar);
-    --pc-tab-accent: var(--lwt-tab-line-color, transparent);
     --pc-field: var(--toolbar-field-background-color, #ffffff);
     --pc-field-hover: var(--toolbar-field-background-color, #ffffff);
     --pc-panel: var(--panel-background-color, #ffffff);
@@ -103,6 +103,10 @@
     --pc-tab-text-selected: var(--toolbar-text-color, rgb(21,20,26));
     --pc-tab-line: transparent;
     --pc-fav-filter: none;
+}
+/* A theme (Firefox's private window one too) can set its stripe to "transparent" */
+:root[lwtheme][style*="--lwt-tab-line-color: rgba(0, 0, 0, 0)"] {
+    --pc-accent: #0a84ff;   /* the stripe and the focus outlines */
 }
 /* Firefox always has a default selected-tab color, so only use these when the
    theme itself sets one (it then appears in the root style attribute). */
