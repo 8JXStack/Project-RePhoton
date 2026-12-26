@@ -194,7 +194,7 @@
   },
   {
     "type": "checkbox",
-    "property": "uc.logo.quantum.beta",
+    "property": "uc.logo.quantum-beta",
     "label": "Use the Firefox quantum beta logo everywhere",
     "defaultValue": false,
     "conditions": [
@@ -203,7 +203,7 @@
   },
   {
     "type": "checkbox",
-    "property": "uc.logo.quantum.dev",
+    "property": "uc.logo.quantum-dev",
     "label": "Use the Firefox quantum developer edition logo everywhere",
     "defaultValue": false,
     "conditions": [
@@ -212,7 +212,7 @@
   },
   {
     "type": "checkbox",
-    "property": "uc.logo.quantum.nightly",
+    "property": "uc.logo.quantum-nightly",
     "label": "Use the Firefox quantum nightly logo everywhere",
     "defaultValue": false,
     "conditions": [

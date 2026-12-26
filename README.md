@@ -38,15 +38,14 @@ telemetry, sponsored tiles). RePhoton does not need it.
 ## Looks
 
 - **Dark:** flat grey toolbar and URL bar, near-black tab strip, blue line on the selected tab.
-- **Light:** Photon's default look: navy tab strip, light toolbar, white URL bar, and the thin line
-  between tabs and toolbar. For the plain grey Photon Light strip instead, set `--pc-strip` to
-  `#d7d7db` in `customChrome.css` (and `--pc-strip-text` to `rgb(21,20,26)`). Photon's thin line between tabs and toolbar is off by default; set `--pc-tab-line` to `#9e9fa1` to bring it back.
+- **Light:** Photon's default look: navy tab strip, light toolbar and white URL bar. For the plain grey
+  Photon Light strip instead, set `--pc-strip` to `#d7d7db` in `customChrome.css` (and `--pc-strip-text` to `rgb(21,20,26)`). Photon's thin line between tabs and toolbar is off by default; set `--pc-tab-line` to `#9e9fa1` to bring it back.
 
 ## Themes from addons.mozilla.org (experimental)
 
 Install a theme from Add-ons > Themes and RePhoton keeps its square tabs, flat bars and Photon icons, but
 uses the theme's colors. Choose Default, Light or Dark to go back to RePhoton's own palettes. Themes with
-background pictures show only their colors.
+background pictures show the picture too.
 
 
 ## What changed from upstream
